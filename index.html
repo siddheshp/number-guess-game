@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Number Guessing Game</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🎯 Guess the Number</h1>
+        <p class="subtitle">Can you guess the mystery number?</p>
+
+        <div class="difficulty-info">
+            <strong>Medium Difficulty:</strong>
+            Guess a number between 1-100 with only 2 attempts!
+        </div>
+
+        <div class="stats-container">
+            <div class="stat-box">
+                <div class="stat-label">Games Won</div>
+                <div class="stat-value" id="gamesWon">0</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-label">Games Lost</div>
+                <div class="stat-value" id="gamesLost">0</div>
+            </div>
+        </div>
+
+        <div class="game-area">
+            <div class="attempts-display" id="attemptsDisplay">
+                Attempts remaining: <strong id="attemptsLeft">2</strong>
+            </div>
+
+            <div class="feedback hidden" id="feedback"></div>
+
+            <label for="guessInput">Enter your guess (1-100):</label>
+            <div class="input-group">
+                <input 
+                    type="number" 
+                    id="guessInput" 
+                    min="1" 
+                    max="100" 
+                    placeholder="Enter a number..."
+                    autocomplete="off"
+                >
+                <button id="guessBtn" onclick="makeGuess()">Guess</button>
+            </div>
+
+            <div class="guess-history">
+                <div class="guess-history-title">Your Guesses:</div>
+                <div class="guess-item empty" id="guess1">-</div>
+                <div class="guess-item empty" id="guess2">-</div>
+            </div>
+
+            <div id="resultContainer" class="hidden"></div>
+
+            <div class="button-group">
+                <button id="playAgainBtn" class="btn-secondary" onclick="newGame()" style="display: none;">Play Again</button>
+                <button class="btn-secondary" onclick="resetStats()">Reset Stats</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
